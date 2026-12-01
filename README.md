@@ -1,70 +1,47 @@
-# Getting Started with Create React App
+# FactoryPulse
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Inventory and production dashboard for small manufacturing plants, built with React. It turns movement records (from a form or an Excel file) into live KPIs, charts and low-stock alerts.
 
-## Available Scripts
+**Live demo:** [https://factorypulse-demo.netlify.app/](https://factorypulse-demo.netlify.app/)
 
-In the project directory, you can run:
+> All data in this repository is fictional demo data.
 
-### `npm start`
+## What it does
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **KPI summary** with total stock, production and consumption.
+- **Charts** for material consumption and production over time.
+- **Inventory table** with low-stock alerts.
+- **Movements table** with every entry and exit.
+- **Manual entry form** to record a movement in seconds.
+- **Excel upload**: load a spreadsheet of movements; invalid rows (unknown codes, missing quantities) are flagged instead of breaking the app.
+- **Saved in the browser** (localStorage), so data stays between visits.
+- Works on desktop and mobile.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech stack
 
-### `npm test`
+React, Recharts for charts, SheetJS for reading Excel files, deployed on Netlify.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run it locally
 
-### `npm run build`
+You need [Node.js](https://nodejs.org/) installed.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+git clone https://github.com/Roly8185/factorypulse.git
+cd factorypulse
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The app opens at http://localhost:3000.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Try the Excel upload
 
-### `npm run eject`
+The file `prueba-movimientos.xlsx` is a small sample with the expected format and a few intentional errors to show how validation works. Columns: `codigo`, `fecha`, `tipo` (entrada or salida) and `cantidad`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Roadmap
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+A version 2 with a FastAPI backend and a SQL database is planned.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Author
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Rolando Valencia, production manager and web developer. Available for freelance work on Upwork.
