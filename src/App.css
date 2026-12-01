@@ -1,0 +1,24 @@
+.App-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.App-graficos,
+.App-carga {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .App-graficos,
+  .App-carga {
+    grid-template-columns: 1fr;
+  }
+}
+

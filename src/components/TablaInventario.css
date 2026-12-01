@@ -1,0 +1,81 @@
+.TablaInventario {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-width: 0;
+    overflow: hidden;
+
+}
+
+.TablaInventario h2 {
+    font-size: 1.1rem;
+    color: #0f172a;
+    margin-bottom: 16px;
+}
+
+.Tabla-scroll {
+    overflow-x: auto;
+}
+
+.TablaInventario table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.TablaInventario th,
+.TablaInventario td {
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid #e2e8F0;
+    white-space: nowrap;
+    
+}
+
+.TablaInventario th{
+    background-color: #f8fafc;
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.TablaInventario td {
+    color: #0f172a;
+    font-size: 0.95rem;
+}
+
+.TablaInventario th:nth-child(4),
+.TablaInventario td:nth-child(4) {
+    text-align: right;
+}
+
+.TablaInventario th:last-child,
+.TablaInventario td:last-child{
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .TablaInventario {
+        padding: 14px;
+    }
+
+    .TablaInventario th,
+    .TablaInventario td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+        white-space: normal;
+    }
+
+    .TablaInventario th:nth-child(3),
+    .TablaInventario td:nth-child(3) {
+        display: none;
+    }
+}
+
+.TablaInventario tr.Fila-bajo td {
+    background-color: #fef2f2;
+}
+
+.TablaInventario tr.Fila-bajo td:first-child{
+    border-left: 3px solid #dc2626;
+}

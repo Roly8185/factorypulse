@@ -1,0 +1,58 @@
+.CargaManual {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-width: 0;
+  }
+  
+  .CargaManual h2 {
+    font-size: 1.1rem;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+  
+  .CargaManual form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .CargaManual label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #64748b;
+    font-size: 0.85rem;
+  }
+  
+  .CargaManual select,
+  .CargaManual input {
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #0f172a;
+  }
+  
+  .CargaManual button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  @media (hover: hover) {
+    .CargaManual button:hover {
+      background-color: #1d4ed8;
+    }
+  }
+  
+  .Carga-error {
+    color: #dc2626;
+    font-size: 0.9rem;
+  }

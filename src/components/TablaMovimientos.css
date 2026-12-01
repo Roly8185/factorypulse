@@ -1,0 +1,101 @@
+.TablaMovimientos {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-width: 0;
+    overflow: hidden;
+
+}
+
+.TablaMovimientos h2 {
+    font-size: 1.1rem;
+    color: #0f172a;
+    margin-bottom: 16px;
+}
+
+.TablaMovimientos .Tabla-scroll {
+    overflow-x: auto;
+}
+
+.TablaMovimientos table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.TablaMovimientos th,
+.TablaMovimientos td {
+    text-align: left;
+    padding: 10px 12px;
+    border-right: 1px solid #e2e8F0;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+    
+}
+
+.TablaMovimientos th {
+    border-top: 1px solid #e2e8f0;
+    
+}
+
+.TablaMovimientos td {
+    color: #0f172a;
+    font-size: 0.95rem;
+}
+
+.TablaMovimientos th:nth-child(5),
+.TablaMovimientos td:nth-child(5) {
+    text-align: right;
+}
+
+.TablaMovimientos th:last-child,
+.TablaMovimientos td:last-child{
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .TablaMovimientos {
+        padding: 14px;
+    }
+
+    .TablaMovimientos th,
+    .TablaMovimientos td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+        white-space: normal;
+    }
+
+    .TablaMovimientos th:first-child,
+    .TablaMovimientos td:first-child {
+        border-left: 1px solid #e2e8f0;
+    }
+
+    .TablaMovimientos th:nth-child(3),
+    .TablaMovimientos td:nth-child(3) {
+        display: none;
+    }
+}
+
+.Tipo-entrada {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.Tipo-salida {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.TablaMovimientos .Tabla-scroll {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.TablaMovimientos thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: #f8fafc;
+    
+}

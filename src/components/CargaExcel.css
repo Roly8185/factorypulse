@@ -1,0 +1,114 @@
+.CargaExcel {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-width: 0;
+  }
+  
+  .CargaExcel h2 {
+    font-size: 1.1rem;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+  
+  .CargaExcel form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .CargaExcel label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #64748b;
+    font-size: 0.85rem;
+  }
+  
+  .CargaExcel select,
+  .CargaExcel input {
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #0f172a;
+  }
+  
+  .CargaExcel button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  @media (hover: hover) {
+    .CargaExcel button:hover {
+      background-color: #1d4ed8;
+    }
+  }
+
+  @media (max-width: 480) {
+    .CargaExcel input[type="file"] {
+        font-size: 0.75rem;
+        padding: 8px;
+    }
+
+    .CargaExcel input[type="file"]::file-selector-button {
+        padding: 6px 10px;
+        margin-right: 8px;
+    }
+  }
+  
+  .Carga-error {
+    color: #dc2626;
+    font-size: 0.9rem;
+  }
+
+.Excel-resumen {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: #0f172a;
+}
+
+.Excel-resumen ul {
+    margin-top: 8px;
+    padding-left: 20px;
+    color: #dc2626;
+}
+
+.CargaExcel input[type='file'] {
+    border: 1px dashed #94a3b8;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.85rem;
+    cursor: pointer;
+    
+}
+
+.CargaExcel input[type="file"]::file-selector-button {
+    padding: 8px 12px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.CargaExcel .Excel-cerrar {
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: transparent;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+}
