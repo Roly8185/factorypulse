@@ -3,70 +3,62 @@ import { useState } from 'react';
 import './CargaManual.css';
 import { inventarioPorMaterial, listaMateriales } from '../utils/calculos';
 
+const FORMULARIO_INICIAL = { codigo: '', tipo: 'entrada', cantidad: '', fecha: '' };
+
+function validarMovimiento({ codigo, tipo, cantidad, fecha }, datos) {
+  if (!codigo) return 'Selecciona un material.';
+  if (!cantidad || Number(cantidad) <= 0) return 'La cantidad debe ser mayor que 0.';
+  if (!fecha) return 'Selecciona una fecha.';
+
+  if (tipo === 'salida') {
+    const item = inventarioPorMaterial(datos).find((i) => i.codigo === codigo);
+    const disponible = item ? item.stock : 0;
+    if (Number(cantidad) > disponible) {
+      return `Stock insuficiente. Disponible: ${disponible.toLocaleString()} ${item ? item.unidad : ''}.`;
+    }
+  }
+
+  return '';
+}
+
 function CargaManual({ datos, onAgregar }) {
   const materiales = listaMateriales(datos);
 
-  const FORMULARIO_INICIAL = { codigo: '', tipo: 'entrada', cantidad: '', fecha:'' };
-
   const [formulario, setFormulario] = useState(FORMULARIO_INICIAL);
+  const [error, setError] = useState('');
 
   const manejarCambio = (e) => {
     const { name, value } = e.target;
     setFormulario((prev) => ({ ...prev, [name]: value }));
-
   };
 
-
-  //const [codigo, setCodigo] = useState('');
-  //const [tipo, setTipo] = useState('entrada');
-  //const [cantidad, setCantidad] = useState('');
-  //const [fecha, setFecha] = useState('');
-  const [error ,setError] = useState('');
-  
-  
   const manejarEnvio = (e) => {
-    const { codigo, tipo, cantidad, fecha } = formulario;
     e.preventDefault();
-    
-    // 1. Validar
-    if (!codigo) {
-      setError('Selecciona un material.');
-      return;
-    }
-    if (!cantidad || Number(cantidad) <= 0) {
-      setError('La cantidad debe ser mayor que 0.');
-      return;
-    }
-    if (!fecha) {
-      setError('Selecciona una fecha.');
-      return;
-    }
-    if (tipo === 'salida') {
-      const inventario = inventarioPorMaterial(datos);
-      const item = inventario.find((i) => i.codigo === codigo);
-      const disponible = item ? item.stock : 0;
 
-      if (Number(cantidad) > disponible) {
-        setError(`Stock insuficiente. Disponible: ${disponible.toLocaleString()} ${item.unidad}.`);
-        return;
-      }
+    // 1. Validar
+    const mensajeError = validarMovimiento(formulario, datos);
+    if (mensajeError) {
+      setError(mensajeError);
+      return;
     }
 
     // 2. Buscar la ficha del material
-    const ficha = materiales.find((m) => m.codigo === codigo);
+    const ficha = materiales.find((m) => m.codigo === formulario.codigo);
 
     // 3. Construir el registro
-    const nuevo = { ...ficha, fecha, tipo, cantidad: Number(cantidad) };
-
+    const nuevo = {
+      ...ficha,
+      fecha: formulario.fecha,
+      tipo: formulario.tipo,
+      cantidad: Number(formulario.cantidad)
+    };
     // 4. Enviarlo a App.js
     onAgregar(nuevo);
 
     // 5. Limpiar
-    setFormulario((prev) => ({ ...prev, cantidad: ''}));
+    setFormulario((prev) => ({ ...prev, cantidad: '' }));
     setError('');
   };
-
-  
 
   return (
     <section className="CargaManual">
@@ -75,22 +67,22 @@ function CargaManual({ datos, onAgregar }) {
         <label>
           Material
           <select name="codigo" value={formulario.codigo} onChange={manejarCambio}>
-             <option value="">Seleccionar...</option>
-             {materiales.map((m) => (
+            <option value="">Seleccionar...</option>
+            {materiales.map((m) => (
               <option key={m.codigo} value={m.codigo}>
-               {m.codigo} - {m.material}
+                {m.codigo} - {m.material}
               </option>
-             ))}
+            ))}
           </select>
         </label>
 
         <label>
           Tipo
-            <select name="tipo" value={formulario.tipo} onChange={manejarCambio}>
-              <option value="entrada">Entrada</option>
-              <option value="salida">Salida</option>
-            </select>
-          </label>
+          <select name="tipo" value={formulario.tipo} onChange={manejarCambio}>
+            <option value="entrada">Entrada</option>
+            <option value="salida">Salida</option>
+          </select>
+        </label>
 
         <label>
           Cantidad
@@ -117,9 +109,7 @@ function CargaManual({ datos, onAgregar }) {
 
         <button type="submit">Registrar</button>
       </form>
-    
     </section>
-  
   );
 }
 export default CargaManual;
