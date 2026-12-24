@@ -6,13 +6,26 @@ import { inventarioPorMaterial, listaMateriales } from '../utils/calculos';
 function CargaManual({ datos, onAgregar }) {
   const materiales = listaMateriales(datos);
 
-  const [codigo, setCodigo] = useState('');
-  const [tipo, setTipo] = useState('entrada');
-  const [cantidad, setCantidad] = useState('');
-  const [fecha, setFecha] = useState('');
-  const [error ,setError] = useState('');
+  const FORMULARIO_INICIAL = { codigo: '', tipo: 'entrada', cantidad: '', fecha:'' };
 
+  const [formulario, setFormulario] = useState(FORMULARIO_INICIAL);
+
+  const manejarCambio = (e) => {
+    const { name, value } = e.target;
+    setFormulario((prev) => ({ ...prev, [name]: value }));
+
+  };
+
+
+  //const [codigo, setCodigo] = useState('');
+  //const [tipo, setTipo] = useState('entrada');
+  //const [cantidad, setCantidad] = useState('');
+  //const [fecha, setFecha] = useState('');
+  const [error ,setError] = useState('');
+  
+  
   const manejarEnvio = (e) => {
+    const { codigo, tipo, cantidad, fecha } = formulario;
     e.preventDefault();
     
     // 1. Validar
@@ -49,7 +62,7 @@ function CargaManual({ datos, onAgregar }) {
     onAgregar(nuevo);
 
     // 5. Limpiar
-    setCantidad('');
+    setFormulario((prev) => ({ ...prev, cantidad: ''}));
     setError('');
   };
 
@@ -61,7 +74,7 @@ function CargaManual({ datos, onAgregar }) {
       <form onSubmit={manejarEnvio}>
         <label>
           Material
-          <select value={codigo} onChange={(e) => setCodigo(e.target.value)}>
+          <select name="codigo" value={formulario.codigo} onChange={manejarCambio}>
              <option value="">Seleccionar...</option>
              {materiales.map((m) => (
               <option key={m.codigo} value={m.codigo}>
@@ -73,7 +86,7 @@ function CargaManual({ datos, onAgregar }) {
 
         <label>
           Tipo
-            <select value={tipo} onChange={(e) => setTipo(e.target.value)}>
+            <select name="tipo" value={formulario.tipo} onChange={manejarCambio}>
               <option value="entrada">Entrada</option>
               <option value="salida">Salida</option>
             </select>
@@ -84,8 +97,9 @@ function CargaManual({ datos, onAgregar }) {
           <input
             type="number"
             min="1"
-            value={cantidad}
-            onChange={(e) => setCantidad(e.target.value)}
+            name="cantidad"
+            value={formulario.cantidad}
+            onChange={manejarCambio}
           />
         </label>
 
@@ -93,8 +107,9 @@ function CargaManual({ datos, onAgregar }) {
           Fecha
           <input
             type="date"
-            value={fecha}
-            onChange={(e) => setFecha(e.target.value)}
+            name="fecha"
+            value={formulario.fecha}
+            onChange={manejarCambio}
           />
         </label>
 
