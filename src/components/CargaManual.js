@@ -26,6 +26,7 @@ function CargaManual({ datos, onAgregar }) {
 
   const [formulario, setFormulario] = useState(FORMULARIO_INICIAL);
   const [error, setError] = useState('');
+  const cantidadRef = useRef(null);
 
   const manejarCambio = (e) => {
     const { name, value } = e.target;
@@ -58,6 +59,7 @@ function CargaManual({ datos, onAgregar }) {
     // 5. Limpiar
     setFormulario((prev) => ({ ...prev, cantidad: '' }));
     setError('');
+    cantidadRef.current.focus();
   };
 
   return (
@@ -87,6 +89,7 @@ function CargaManual({ datos, onAgregar }) {
         <label>
           Cantidad
           <input
+            ref={cantidadRef}
             type="number"
             min="1"
             name="cantidad"
