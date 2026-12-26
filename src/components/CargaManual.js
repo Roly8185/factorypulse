@@ -1,10 +1,10 @@
 // CargaManual.js
-import { useState } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import './CargaManual.css';
 import { inventarioPorMaterial, listaMateriales } from '../utils/calculos';
 
 const FORMULARIO_INICIAL = { codigo: '', tipo: 'entrada', cantidad: '', fecha: '' };
-
+  
 function validarMovimiento({ codigo, tipo, cantidad, fecha }, datos) {
   if (!codigo) return 'Selecciona un material.';
   if (!cantidad || Number(cantidad) <= 0) return 'La cantidad debe ser mayor que 0.';
@@ -22,7 +22,7 @@ function validarMovimiento({ codigo, tipo, cantidad, fecha }, datos) {
 }
 
 function CargaManual({ datos, onAgregar }) {
-  const materiales = listaMateriales(datos);
+  const materiales = useMemo(() => listaMateriales(datos), [datos]);
 
   const [formulario, setFormulario] = useState(FORMULARIO_INICIAL);
   const [error, setError] = useState('');
